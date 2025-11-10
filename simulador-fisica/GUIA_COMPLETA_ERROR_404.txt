@@ -1,0 +1,268 @@
+# 🎯 SOLUCIÓN ERROR 404 - GUÍA DEFINITIVA
+
+## 📌 PROBLEMA IDENTIFICADO
+
+**Error 404** en GitHub Pages significa: "Los archivos no están en GitHub"
+
+**Causa:** No has subido los archivos al repositorio remoto de GitHub.
+
+---
+
+## ✅ SOLUCIÓN EN 3 PASOS
+
+### PASO 1: Crear repositorio en GitHub
+
+**¿Ya lo creaste?**
+- ❌ NO → Sigue leyendo
+- ✅ SÍ → Salta al PASO 2
+
+**Crear ahora:**
+1. Abre: https://github.com/new
+2. Repository name: `simulador-fisica`
+3. Description (opcional): "Simulador de Circuitos Eléctricos"
+4. Visibility: ⚪ **Public** (IMPORTANTE - debe ser público)
+5. ❌ NO marques "Add a README file"
+6. ❌ NO marques "Add .gitignore"
+7. Click: **"Create repository"**
+
+---
+
+### PASO 2: Subir archivos a GitHub
+
+**OPCIÓN A: Automática con Script ⭐ RECOMENDADO**
+
+1. Ejecuta (doble clic): **`DESPLEGAR.bat`**
+2. Ingresa tu usuario de GitHub cuando te lo pida
+3. Confirma que la URL es correcta (S)
+4. Espera que termine
+5. Sigue las instrucciones finales
+
+**OPCIÓN B: Manual con Git**
+
+Abre PowerShell en esta carpeta y ejecuta (reemplaza TU_USUARIO):
+
+```powershell
+git remote add origin https://github.com/TU_USUARIO/simulador-fisica.git
+git branch -M main
+git push -u origin main
+```
+
+**OPCIÓN C: Sin Git (Arrastrar archivos)**
+
+1. Ve a: https://github.com/TU_USUARIO/simulador-fisica
+2. Click: "uploading an existing file"
+3. Arrastra estos archivos:
+   - index.html
+   - app.js
+   - circuit-simulator.js
+   - styles.css
+   - README.md
+4. Click: "Commit changes"
+
+---
+
+### PASO 3: Activar GitHub Pages
+
+1. Ve a: https://github.com/TU_USUARIO/simulador-fisica/settings/pages
+2. En "Branch" (Source):
+   - Selecciona: **main** (o master)
+   - Carpeta: **/ (root)**
+3. Click: **Save**
+4. ⏱️ Espera 2-3 minutos
+5. Refresca la página
+6. Verás: "Your site is live at https://TU_USUARIO.github.io/simulador-fisica"
+
+---
+
+## 🔐 SI PIDE AUTENTICACIÓN (Git)
+
+GitHub ya NO acepta contraseñas. Necesitas un **Personal Access Token**:
+
+### Crear Token:
+1. https://github.com/settings/tokens
+2. "Generate new token (classic)"
+3. Note: "Deploy SimuCircuit"
+4. Expiration: 90 days
+5. ✅ Marca: **repo** (todos los permisos de repositorio)
+6. "Generate token"
+7. **COPIA EL TOKEN** (solo se muestra una vez)
+
+### Usar Token:
+- Username: tu-usuario-github
+- Password: **el-token-que-copiaste** (no tu contraseña)
+
+---
+
+## ✅ VERIFICACIÓN
+
+### Después de subir archivos:
+
+**En GitHub:**
+1. Ve a: https://github.com/TU_USUARIO/simulador-fisica
+2. Deberías ver: index.html, app.js, circuit-simulator.js, styles.css, etc.
+
+**GitHub Pages:**
+1. Settings → Pages
+2. Deberías ver un mensaje verde: "Your site is published at..."
+
+**Tu Sitio:**
+1. Espera 2-3 minutos (primera vez puede tardar hasta 5 min)
+2. Ve a: https://TU_USUARIO.github.io/simulador-fisica
+3. Limpia caché: Ctrl + Shift + R (o Ctrl + F5)
+4. Deberías ver tu simulador funcionando
+
+---
+
+## ❌ PROBLEMAS COMUNES
+
+### "remote origin already exists"
+```bash
+git remote remove origin
+git remote add origin https://github.com/TU_USUARIO/simulador-fisica.git
+```
+
+### "Authentication failed"
+- NO uses tu contraseña de GitHub
+- Usa un Personal Access Token (ver sección arriba)
+
+### "Repository not found"
+- Verifica que el nombre sea exacto: simulador-fisica
+- Verifica tu usuario de GitHub
+- Asegúrate de haber creado el repositorio
+
+### Página sigue en 404 después de 5 minutos
+1. Ve a Settings → Pages
+2. Verifica que Branch esté en "main" y carpeta "/" (root)
+3. Click Save otra vez
+4. Espera 2 minutos más
+5. Limpia caché del navegador (Ctrl + Shift + R)
+
+### Página en blanco (no 404)
+- Verifica que index.html esté en la raíz del repositorio
+- No debe estar dentro de una carpeta
+
+---
+
+## 📂 ARCHIVOS QUE DEBES SUBIR
+
+Mínimo necesario:
+- ✅ index.html
+- ✅ app.js
+- ✅ circuit-simulator.js
+- ✅ styles.css
+
+Opcional pero recomendado:
+- ✅ README.md
+- ✅ .gitignore
+
+NO subir (ya están en .gitignore):
+- ❌ test_sim.js
+- ❌ test_sim_9v.js
+- ❌ main.py
+- ❌ .idea/
+
+---
+
+## 🎯 COMANDOS RÁPIDOS DE REFERENCIA
+
+```bash
+# Ver archivos en commit actual
+git ls-tree -r HEAD --name-only
+
+# Ver estado
+git status
+
+# Ver remotes configurados
+git remote -v
+
+# Ver si hay conexión a internet
+ping github.com
+
+# Cambiar rama a main
+git branch -M main
+
+# Hacer push forzado (solo si es necesario)
+git push -f origin main
+```
+
+---
+
+## 🔄 ACTUALIZACIONES FUTURAS
+
+Cuando hagas cambios al código:
+
+```bash
+git add .
+git commit -m "Descripción de cambios"
+git push
+```
+
+GitHub Pages se actualizará automáticamente en 1-2 minutos.
+
+---
+
+## 📱 COMPARTIR TU APP
+
+Una vez funcionando, comparte:
+
+```
+🔗 https://TU_USUARIO.github.io/simulador-fisica
+```
+
+---
+
+## 🎓 RECURSOS
+
+- GitHub Pages: https://pages.github.com
+- Git Tutorial: https://git-scm.com/book/es/v2
+- Personal Access Tokens: https://docs.github.com/es/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token
+
+---
+
+## 📞 AYUDA
+
+Si nada funciona:
+
+1. Lee cuidadosamente los mensajes de error
+2. Revisa que el repositorio exista en GitHub
+3. Verifica que sea Public
+4. Confirma que los archivos estén en la raíz
+5. Espera al menos 5 minutos completos
+6. Limpia caché (Ctrl + Shift + R)
+
+---
+
+## ✨ CHECKLIST FINAL
+
+Antes de que funcione, asegúrate:
+
+- [ ] Tengo cuenta en GitHub
+- [ ] Creé repositorio "simulador-fisica" como Public
+- [ ] Subí los 4 archivos principales (index.html, app.js, circuit-simulator.js, styles.css)
+- [ ] Los archivos están en la raíz del repositorio (no en carpeta)
+- [ ] Activé GitHub Pages (Settings → Pages → Source: main)
+- [ ] Esperé al menos 2-3 minutos
+- [ ] Accedí a https://mi-usuario.github.io/simulador-fisica
+- [ ] Refresqué con Ctrl + Shift + R
+- [ ] ✅ ¡FUNCIONA!
+
+---
+
+## 🎊 ¡ÉXITO!
+
+Cuando funcione verás tu simulador con:
+- 7 ejemplos precargados
+- Todos los componentes funcionando
+- Simulación en tiempo real
+- Interfaz completa
+
+**¡Felicitaciones!** 🎉
+
+Tu simulador estará disponible públicamente para que cualquiera lo use.
+
+---
+
+**ÚLTIMA ACTUALIZACIÓN:** 2025-01-10
+**VERSIÓN:** 1.0
+**ESTADO:** ✅ Listo para desplegar
+

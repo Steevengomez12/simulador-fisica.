@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Circuitos Eléctricos - Ley de Ohm</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40">
+                    <circle cx="20" cy="20" r="18" fill="none" stroke="#4CAF50" stroke-width="2"/>
+                    <path d="M15 20 L20 10 L20 30 L25 20" stroke="#4CAF50" stroke-width="2" fill="none"/>
+                </svg>
+                <h1>SimuCircuit</h1>
+            </div>
+            <div class="header-actions">
+                <div style="position: relative; display: inline-block;">
+                    <select id="exampleSelect" class="btn-secondary" style="padding: 8px 12px; border: 1px solid #ccc; border-radius: 8px; background: white; cursor: pointer; font-size: 14px;">
+                        <option value="">📚 Cargar Ejemplo...</option>
+                        <option value="parallel">⚡ Circuito en Paralelo (3 LEDs)</option>
+                        <option value="series">🔗 Circuito en Serie con Interruptor</option>
+                        <option value="motor">⚙️ Motor con Hélice</option>
+                        <option value="mixed">🔀 Circuito Mixto (Serie-Paralelo)</option>
+                        <option value="capacitor">🔋 Carga de Capacitor</option>
+                        <option value="bulb">💡 Bombilla con Control</option>
+                        <option value="shortcircuit">⚠️ Cortocircuito (Demostración)</option>
+                    </select>
+                </div>
+                <button class="btn-secondary" id="clearBtn">
+                    <svg width="20" height="20" viewBox="0 0 20 20">
+                        <path d="M3 3 L17 17 M17 3 L3 17" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    Limpiar
+                </button>
+                <button class="btn-danger" id="stopBtn" style="display: none;">
+                    <svg width="20" height="20" viewBox="0 0 20 20">
+                        <rect x="5" y="5" width="10" height="10" fill="currentColor"/>
+                    </svg>
+                    Detener
+                </button>
+                <button class="btn-primary" id="simulateBtn">
+                    <svg width="20" height="20" viewBox="0 0 20 20">
+                        <polygon points="5,3 17,10 5,17" fill="currentColor"/>
+                    </svg>
+                    Simular
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Sidebar - Component Library -->
+        <aside class="sidebar">
+            <h2>Componentes</h2>
+
+            <div class="component-category">
+                <h3>Fuentes de Energía</h3>
+                <div class="component-list">
+                    <div class="component-item" data-type="battery" draggable="true">
+                        <div class="component-icon battery-icon">
+                            <div class="battery-symbol">
+                                <div class="battery-pos"></div>
+                                <div class="battery-neg"></div>
+                            </div>
+                        </div>
+                        <span>Batería 5V</span>
+                    </div>
+                    <div class="component-item" data-type="battery9v" draggable="true">
+                        <div class="component-icon battery-icon">
+                            <div class="battery-symbol" style="transform: scale(1.2);">
+                                <div class="battery-pos"></div>
+                                <div class="battery-neg"></div>
+                            </div>
+                        </div>
+                        <span>Batería 9V</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="component-category">
+                <h3>Componentes Pasivos</h3>
+                <div class="component-list">
+                    <div class="component-item" data-type="resistor" draggable="true">
+                        <div class="component-icon resistor-icon">
+                            <div class="resistor-symbol"></div>
+                        </div>
+                        <span>Resistencia</span>
+                    </div>
+
+                    <div class="component-item" data-type="capacitor" draggable="true">
+                        <div class="component-icon capacitor-icon">
+                            <div class="capacitor-symbol">
+                                <div class="cap-plate"></div>
+                                <div class="cap-plate"></div>
+                            </div>
+                        </div>
+                        <span>Capacitor</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="component-category">
+                <h3>Componentes Activos</h3>
+                <div class="component-list">
+                    <div class="component-item" data-type="led" draggable="true">
+                        <div class="component-icon led-icon">
+                            <div class="led-symbol"></div>
+                        </div>
+                        <span>LED</span>
+                    </div>
+
+                    <div class="component-item" data-type="bulb" draggable="true">
+                        <div class="component-icon bulb-icon">
+                            <div class="bulb-symbol">💡</div>
+                        </div>
+                        <span>Bombilla</span>
+                    </div>
+
+                    <div class="component-item" data-type="motor" draggable="true">
+                        <div class="component-icon motor-icon">
+                            <div class="motor-symbol">⚙️</div>
+                        </div>
+                        <span>Mini Motor</span>
+                    </div>
+
+                    <div class="component-item" data-type="propeller" draggable="true">
+                        <div class="component-icon propeller-icon">
+                            <div class="propeller-symbol">🌀</div>
+                        </div>
+                        <span>Hélice</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="component-category">
+                <h3>Controles</h3>
+                <div class="component-list">
+                    <div class="component-item" data-type="switch" draggable="true">
+                        <div class="component-icon switch-icon">
+                            <div class="switch-symbol"></div>
+                        </div>
+                        <span>Interruptor</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="component-category">
+                <h3>Conexiones</h3>
+                <div class="component-list">
+                    <div class="component-item" data-type="ground" draggable="true">
+                        <div class="component-icon ground-icon">
+                            <div class="ground-symbol"></div>
+                        </div>
+                        <span>Tierra</span>
+                    </div>
+                    <div style="padding: 12px; background: var(--bg-elevated); border-radius: 8px; margin-top: 8px;">
+                        <p style="font-size: 12px; color: var(--text-secondary); line-height: 1.4;">
+                            💡 <strong>Tip:</strong> Haz clic en los terminales (círculos de colores) de los componentes para conectarlos con cables.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Canvas Area -->
+        <main class="canvas-area">
+            <div class="canvas-toolbar">
+                <div class="toolbar-group">
+                    <button class="tool-btn active" data-tool="select" title="Seleccionar y Conectar">
+                        <svg width="20" height="20" viewBox="0 0 20 20">
+                            <path d="M3 3 L3 17 L9 13 L12 18 L14 17 L11 12 L17 11 Z" fill="currentColor"/>
+                        </svg>
+                    </button>
+                    <button class="tool-btn" data-tool="rotate" title="Rotar Componente (R)">
+                        <svg width="20" height="20" viewBox="0 0 20 20">
+                            <path d="M10 3 A7 7 0 1 1 3 10" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <path d="M10 3 L7 1 L7 5 Z" fill="currentColor"/>
+                        </svg>
+                    </button>
+                    <button class="tool-btn" data-tool="delete" title="Eliminar (Del)">
+                        <svg width="20" height="20" viewBox="0 0 20 20">
+                            <rect x="4" y="6" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <line x1="2" y1="6" x2="18" y2="6" stroke="currentColor" stroke-width="2"/>
+                            <line x1="8" y1="3" x2="12" y2="3" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="toolbar-group">
+                    <button class="tool-btn" id="zoomIn" title="Acercar (+)">
+                        <svg width="20" height="20" viewBox="0 0 20 20">
+                            <circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <line x1="13" y1="13" x2="18" y2="18" stroke="currentColor" stroke-width="2"/>
+                            <line x1="9" y1="6" x2="9" y2="12" stroke="currentColor" stroke-width="2"/>
+                            <line x1="6" y1="9" x2="12" y2="9" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </button>
+                    <button class="tool-btn" id="zoomOut" title="Alejar (-)">
+                        <svg width="20" height="20" viewBox="0 0 20 20">
+                            <circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <line x1="13" y1="13" x2="18" y2="18" stroke="currentColor" stroke-width="2"/>
+                            <line x1="6" y1="9" x2="12" y2="9" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </button>
+                    <button class="tool-btn" id="zoomReset" title="Restablecer Zoom (0)">
+                        <svg width="20" height="20" viewBox="0 0 20 20">
+                            <circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <line x1="13" y1="13" x2="18" y2="18" stroke="currentColor" stroke-width="2"/>
+                            <text x="9" y="12" text-anchor="middle" fill="currentColor" font-size="8" font-weight="bold">1</text>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="canvas-wrapper">
+                <canvas id="gridCanvas"></canvas>
+                <canvas id="circuitCanvas"></canvas>
+            </div>
+
+            <div class="canvas-info">
+                <span id="cursorPos">X: 0, Y: 0</span>
+                <span id="zoomLevel">Zoom: 100%</span>
+            </div>
+        </main>
+
+        <!-- Properties Panel -->
+        <aside class="properties-panel">
+            <h2>Propiedades</h2>
+            <div id="propertiesContent" class="properties-content">
+                <div class="no-selection">
+                    <svg width="60" height="60" viewBox="0 0 60 60">
+                        <circle cx="30" cy="30" r="25" fill="none" stroke="#ccc" stroke-width="2"/>
+                        <text x="30" y="38" text-anchor="middle" fill="#ccc" font-size="24">?</text>
+                    </svg>
+                    <p>Selecciona un componente para editar sus propiedades</p>
+                </div>
+            </div>
+
+            <div class="simulation-results" id="simulationResults">
+                <h3>Resultados de Simulación</h3>
+                <div class="results-content">
+                    <p class="info-text">Ejecuta la simulación para ver resultados</p>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Component Properties Modal -->
+    <div class="modal" id="componentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Propiedades del Componente</h2>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Dynamic content -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="modalCancel">Cancelar</button>
+                <button class="btn-primary" id="modalSave">Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert/Notification System -->
+    <div class="notification-container" id="notificationContainer"></div>
+
+    <script src="circuit-simulator.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+

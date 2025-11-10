@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Rápida - SimuCircuit</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 20px;
+            opacity: 0.9;
+        }
+
+        .launch-btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: #4CAF50;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            margin: 20px 0;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .launch-btn:hover {
+            background: #388E3C;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-card h3 {
+            color: #667eea;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .tutorial {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 40px;
+        }
+
+        .tutorial h2 {
+            color: #667eea;
+            font-size: 32px;
+            margin-bottom: 25px;
+        }
+
+        .tutorial-step {
+            margin-bottom: 25px;
+            padding-left: 40px;
+            position: relative;
+        }
+
+        .tutorial-step::before {
+            content: attr(data-step);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 30px;
+            height: 30px;
+            background: #4CAF50;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .tutorial-step h4 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .tutorial-step p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .examples {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .example-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .example-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .example-card .components {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-family: monospace;
+            font-size: 14px;
+        }
+
+        .example-card .components li {
+            margin: 5px 0;
+        }
+
+        .example-card .result {
+            background: #e8f5e9;
+            padding: 12px;
+            border-radius: 8px;
+            color: #2e7d32;
+            font-weight: 600;
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+
+        code {
+            background: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            color: #e91e63;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⚡ SimuCircuit</h1>
+            <p>Simulador Interactivo de Circuitos Eléctricos</p>
+            <a href="index.html" class="launch-btn">🚀 Abrir Simulador</a>
+        </div>
+
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">🔋</div>
+                <h3>Componentes Reales</h3>
+                <p>Trabaja con baterías, resistencias, capacitores, LEDs y más. Todos con valores configurables y comportamiento físico realista.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Física Real</h3>
+                <p>Simulación basada en Ley de Ohm, Leyes de Kirchhoff y ecuaciones reales. Detecta cortocircuitos y calcula corrientes y voltajes.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🎨</div>
+                <h3>Diseño Intuitivo</h3>
+                <p>Interfaz drag-and-drop inspirada en Tinkercad. Fácil de usar con animaciones fluidas y visualización clara.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Resultados Detallados</h3>
+                <p>Visualiza voltajes, corrientes y potencias en cada componente. Análisis completo de tu circuito en tiempo real.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">💫</div>
+                <h3>Animaciones</h3>
+                <p>Observa el flujo de corriente eléctrica con partículas animadas. Los LEDs se encienden y brillan de forma realista.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3>Seguridad</h3>
+                <p>El simulador detecta errores y cortocircuitos antes de que los construyas en la vida real. Aprende de forma segura.</p>
+            </div>
+        </div>
+
+        <div class="tutorial">
+            <h2>📖 Tutorial Rápido</h2>
+
+            <div class="tutorial-step" data-step="1">
+                <h4>Arrastra Componentes</h4>
+                <p>Desde el panel lateral izquierdo, arrastra los componentes que necesites al canvas central. Puedes agregar baterías, resistencias, capacitores, LEDs y conexiones a tierra.</p>
+            </div>
+
+            <div class="tutorial-step" data-step="2">
+                <h4>Configura Valores</h4>
+                <p>Haz clic en un componente para seleccionarlo. En el panel derecho podrás modificar sus propiedades como voltaje (V), resistencia (Ω) o capacitancia (μF).</p>
+            </div>
+
+            <div class="tutorial-step" data-step="3">
+                <h4>Conecta con Cables</h4>
+                <p>Selecciona la herramienta de cable (icono de conexión) en la barra superior. Haz clic en el primer componente y luego en el segundo para conectarlos.</p>
+            </div>
+
+            <div class="tutorial-step" data-step="4">
+                <h4>Simula el Circuito</h4>
+                <p>Presiona el botón verde <code>Simular</code>. El sistema analizará tu circuito, verificará que sea válido y calculará todos los valores eléctricos.</p>
+            </div>
+
+            <div class="tutorial-step" data-step="5">
+                <h4>Observa los Resultados</h4>
+                <p>En el panel derecho verás los resultados: corriente total, potencia consumida y resistencia equivalente. Sobre cada componente aparecerán sus valores individuales.</p>
+            </div>
+        </div>
+
+        <h2 style="color: white; text-align: center; margin-bottom: 30px; font-size: 32px;">
+            🔬 Ejemplos de Circuitos
+        </h2>
+
+        <div class="examples">
+            <div class="example-card">
+                <h3>💡 Circuito LED Básico</h3>
+                <p><strong>Objetivo:</strong> Encender un LED de forma segura</p>
+                <div class="components">
+                    <ul>
+                        <li>• Batería: 5V</li>
+                        <li>• Resistencia: 220Ω (limitadora)</li>
+                        <li>• LED: Rojo</li>
+                        <li>• Tierra</li>
+                    </ul>
+                    <p style="margin-top: 10px;"><strong>Conexión:</strong><br>
+                    Batería(+) → Resistencia → LED → Tierra</p>
+                </div>
+                <div class="result">
+                    ✓ Corriente: ~13.6 mA<br>
+                    ✓ LED encendido de forma segura
+                </div>
+            </div>
+
+            <div class="example-card">
+                <h3>🔗 Resistencias en Serie</h3>
+                <p><strong>Objetivo:</strong> Calcular resistencia equivalente</p>
+                <div class="components">
+                    <ul>
+                        <li>• Batería: 9V</li>
+                        <li>• Resistencia 1: 100Ω</li>
+                        <li>• Resistencia 2: 200Ω</li>
+                        <li>• Resistencia 3: 300Ω</li>
+                        <li>• Tierra</li>
+                    </ul>
+                    <p style="margin-top: 10px;"><strong>Conexión:</strong><br>
+                    Todas en serie</p>
+                </div>
+                <div class="result">
+                    ✓ R_total = 600Ω<br>
+                    ✓ I = 15 mA
+                </div>
+            </div>
+
+            <div class="example-card">
+                <h3>⚡ Divisor de Voltaje</h3>
+                <p><strong>Objetivo:</strong> Obtener 2.5V desde 5V</p>
+                <div class="components">
+                    <ul>
+                        <li>• Batería: 5V</li>
+                        <li>• Resistencia 1: 1kΩ (superior)</li>
+                        <li>• Resistencia 2: 1kΩ (inferior)</li>
+                        <li>• Tierra</li>
+                    </ul>
+                    <p style="margin-top: 10px;"><strong>Conexión:</strong><br>
+                    Batería → R1 → [punto medio] → R2 → Tierra</p>
+                </div>
+                <div class="result">
+                    ✓ V_salida = 2.5V<br>
+                    ✓ Divisor 50/50
+                </div>
+            </div>
+
+            <div class="example-card">
+                <h3>🔋 Capacitor de Filtrado</h3>
+                <p><strong>Objetivo:</strong> Almacenar energía</p>
+                <div class="components">
+                    <ul>
+                        <li>• Batería: 5V</li>
+                        <li>• Resistencia: 1kΩ</li>
+                        <li>• Capacitor: 100μF</li>
+                        <li>• Tierra</li>
+                    </ul>
+                    <p style="margin-top: 10px;"><strong>Conexión:</strong><br>
+                    Batería → Resistencia → Capacitor || Tierra</p>
+                </div>
+                <div class="result">
+                    ✓ Energía almacenada<br>
+                    ✓ Filtrado de ruido
+                </div>
+            </div>
+
+            <div class="example-card">
+                <h3>🚨 Detectar Cortocircuito</h3>
+                <p><strong>Objetivo:</strong> Ver qué pasa sin resistencia</p>
+                <div class="components">
+                    <ul>
+                        <li>• Batería: 9V</li>
+                        <li>• Cable directo (+) → (-)</li>
+                    </ul>
+                    <p style="margin-top: 10px;"><strong>Conexión:</strong><br>
+                    Batería(+) → directamente → Batería(-)</p>
+                </div>
+                <div class="result" style="background: #ffebee; color: #c62828;">
+                    ⚠️ ¡CORTOCIRCUITO!<br>
+                    ⚠️ Peligro detectado
+                </div>
+            </div>
+
+            <div class="example-card">
+                <h3>🎯 LED Múltiples en Serie</h3>
+                <p><strong>Objetivo:</strong> Encender varios LEDs en serie</p>
+                <div class="components">
+                    <ul>
+                        <li>• Batería: 12V</li>
+                        <li>• Resistencia: 470Ω</li>
+                        <li>• LED 1: Rojo</li>
+                        <li>• LED 2: Verde</li>
+                        <li>• LED 3: Azul</li>
+                        <li>• Tierra</li>
+                    </ul>
+                    <p style="margin-top: 10px;"><strong>Conexión:</strong><br>
+                    Batería → R → LED1 → LED2 → LED3 → Tierra</p>
+                </div>
+                <div class="result">
+                    ✓ 3 LEDs en serie<br>
+                    ✓ Corriente compartida
+                </div>
+            </div>
+
+            <div class="example-card">
+                <h3>🔀 Resistencias en Paralelo</h3>
+                <p><strong>Objetivo:</strong> Dividir corriente entre ramas</p>
+                <div class="components">
+                    <ul>
+                        <li>• Batería: 9V</li>
+                        <li>• Resistencia 1: 1kΩ (rama 1)</li>
+                        <li>• Resistencia 2: 1kΩ (rama 2)</li>
+                        <li>• Tierra</li>
+                    </ul>
+                    <p style="margin-top: 10px;"><strong>Conexión:</strong><br>
+                    Batería(+) → R1 → Tierra<br>
+                    Batería(+) → R2 → Tierra (paralelo)</p>
+                </div>
+                <div class="result">
+                    ✓ R_eq = 500Ω (R/2)<br>
+                    ✓ I_total = 18mA
+                </div>
+            </div>
+
+            <div class="example-card">
+                <h3>💡🔀 LEDs en Paralelo</h3>
+                <p><strong>Objetivo:</strong> Encender LEDs independientes</p>
+                <div class="components">
+                    <ul>
+                        <li>• Batería: 5V</li>
+                        <li>• Resistencia 1: 220Ω</li>
+                        <li>• LED 1: Rojo</li>
+                        <li>• Resistencia 2: 220Ω</li>
+                        <li>• LED 2: Azul</li>
+                        <li>• Tierra</li>
+                    </ul>
+                    <p style="margin-top: 10px;"><strong>Conexión:</strong><br>
+                    Rama 1: Batería → R1 → LED1 → Tierra<br>
+                    Rama 2: Batería → R2 → LED2 → Tierra</p>
+                </div>
+                <div class="result">
+                    ✓ Cada LED brilla independiente<br>
+                    ✓ Si uno falla, otro sigue
+                </div>
+            </div>
+
+            <div class="example-card">
+                <h3>🔋⚡ Circuito Mixto (Serie + Paralelo)</h3>
+                <p><strong>Objetivo:</strong> Combinar conexiones</p>
+                <div class="components">
+                    <ul>
+                        <li>• Batería: 12V</li>
+                        <li>• Resistencia 1: 100Ω (serie)</li>
+                        <li>• Resistencia 2: 200Ω (paralelo)</li>
+                        <li>• Resistencia 3: 200Ω (paralelo)</li>
+                        <li>• Tierra</li>
+                    </ul>
+                    <p style="margin-top: 10px;"><strong>Conexión:</strong><br>
+                    Batería → R1 → [R2 || R3] → Tierra</p>
+                </div>
+                <div class="result">
+                    ✓ R_eq = 200Ω<br>
+                    ✓ Análisis complejo
+                </div>
+            </div>
+
+            <div class="example-card">
+                <h3>💥 Cortocircuito Directo</h3>
+                <p><strong>Objetivo:</strong> ⚠️ Ver el peligro más básico</p>
+                <div class="components">
+                    <ul>
+                        <li>• Batería: 9V</li>
+                        <li>• Cable: (+) → (-) directo</li>
+                    </ul>
+                    <p style="margin-top: 10px;"><strong>Conexión:</strong><br>
+                    Batería(+) → directamente → Batería(-)</p>
+                </div>
+                <div class="result" style="background: #ffebee; color: #c62828;">
+                    💥 ¡EXPLOSIÓN!<br>
+                    ⚠️ Corriente infinita<br>
+                    🔥 Peligro extremo
+                </div>
+            </div>
+
+            <div class="example-card">
+                <h3>⚠️ Cortocircuito con LED</h3>
+                <p><strong>Objetivo:</strong> LED sin resistencia limitadora</p>
+                <div class="components">
+                    <ul>
+                        <li>• Batería: 9V</li>
+                        <li>• LED: Directo (SIN resistencia)</li>
+                        <li>• Tierra</li>
+                    </ul>
+                    <p style="margin-top: 10px;"><strong>Conexión:</strong><br>
+                    Batería(+) → LED → Tierra (sin R)</p>
+                </div>
+                <div class="result" style="background: #ffebee; color: #c62828;">
+                    💥 ¡LED quemado!<br>
+                    ⚠️ Corriente excesiva<br>
+                    🔥 Siempre usa resistencia
+                </div>
+            </div>
+
+            <div class="example-card">
+                <h3>🔥 Cortocircuito en Paralelo</h3>
+                <p><strong>Objetivo:</strong> Cable paralelo a resistencia</p>
+                <div class="components">
+                    <ul>
+                        <li>• Batería: 5V</li>
+                        <li>• Resistencia: 1kΩ</li>
+                        <li>• Cable: Paralelo a R</li>
+                        <li>• Tierra</li>
+                    </ul>
+                    <p style="margin-top: 10px;"><strong>Conexión:</strong><br>
+                    Batería → [R || Cable] → Tierra</p>
+                </div>
+                <div class="result" style="background: #ffebee; color: #c62828;">
+                    💥 ¡Bypass total!<br>
+                    ⚠️ Corriente por cable<br>
+                    🔥 Resistencia inútil
+                </div>
+            </div>
+
+            <div class="example-card">
+                <h3>⚡ Resistencia muy Baja</h3>
+                <p><strong>Objetivo:</strong> Casi cortocircuito</p>
+                <div class="components">
+                    <ul>
+                        <li>• Batería: 12V</li>
+                        <li>• Resistencia: 1Ω (muy baja)</li>
+                        <li>• Tierra</li>
+                    </ul>
+                    <p style="margin-top: 10px;"><strong>Conexión:</strong><br>
+                    Batería → R(1Ω) → Tierra</p>
+                </div>
+                <div class="result" style="background: #fff3e0; color: #e65100;">
+                    ⚠️ Corriente: 12A<br>
+                    🔥 Sobrecalentamiento<br>
+                    ⚡ Peligroso
+                </div>
+            </div>
+
+            <div class="example-card">
+                <h3>🌡️ Capacitor Sobrecargado</h3>
+                <p><strong>Objetivo:</strong> Voltaje excesivo en capacitor</p>
+                <div class="components">
+                    <ul>
+                        <li>• Batería: 50V (muy alto)</li>
+                        <li>• Capacitor: 100μF</li>
+                        <li>• Tierra</li>
+                    </ul>
+                    <p style="margin-top: 10px;"><strong>Conexión:</strong><br>
+                    Batería → Capacitor → Tierra</p>
+                </div>
+                <div class="result" style="background: #fff3e0; color: #e65100;">
+                    ⚠️ Energía excesiva<br>
+                    🔥 Riesgo de explosión<br>
+                    ⚡ Verificar voltaje máximo
+                </div>
+            </div>
+        </div>
+
+        <div class="tutorial" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+            <h2 style="color: white;">🧮 Fórmulas Útiles</h2>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 20px;">
+                <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px;">
+                    <h3>Ley de Ohm</h3>
+                    <p style="font-size: 20px; margin: 10px 0;"><code style="background: rgba(255,255,255,0.2); color: white; font-size: 18px;">V = I × R</code></p>
+                    <p>Voltaje = Corriente × Resistencia</p>
+                </div>
+
+                <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px;">
+                    <h3>Potencia</h3>
+                    <p style="font-size: 20px; margin: 10px 0;"><code style="background: rgba(255,255,255,0.2); color: white; font-size: 18px;">P = V × I</code></p>
+                    <p>Potencia = Voltaje × Corriente</p>
+                </div>
+
+                <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px;">
+                    <h3>Resistencias en Serie</h3>
+                    <p style="font-size: 20px; margin: 10px 0;"><code style="background: rgba(255,255,255,0.2); color: white; font-size: 18px;">R_t = R₁ + R₂ + R₃</code></p>
+                    <p>Se suman directamente</p>
+                </div>
+
+                <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px;">
+                    <h3>Resistencias en Paralelo</h3>
+                    <p style="font-size: 20px; margin: 10px 0;"><code style="background: rgba(255,255,255,0.2); color: white; font-size: 18px;">1/R_t = 1/R₁ + 1/R₂</code></p>
+                    <p>Inversos se suman</p>
+                </div>
+
+                <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px;">
+                    <h3>Energía en Capacitor</h3>
+                    <p style="font-size: 20px; margin: 10px 0;"><code style="background: rgba(255,255,255,0.2); color: white; font-size: 18px;">E = ½CV²</code></p>
+                    <p>Energía almacenada</p>
+                </div>
+
+                <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px;">
+                    <h3>Corriente en Cortocircuito</h3>
+                    <p style="font-size: 20px; margin: 10px 0;"><code style="background: rgba(255,255,255,0.2); color: white; font-size: 18px;">I → ∞</code></p>
+                    <p>¡PELIGRO! Evitar siempre</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p style="font-size: 18px; margin-bottom: 15px;">
+                ¿Listo para empezar? 🚀
+            </p>
+            <a href="index.html" class="launch-btn">Abrir Simulador Ahora</a>
+            <p style="margin-top: 20px; opacity: 0.8;">
+                SimuCircuit - Aprende electricidad de forma interactiva y segura
+            </p>
+        </div>
+    </div>
+</body>
+</html>
+
